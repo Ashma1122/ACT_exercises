@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Break the Loop — 3 ACT Exercises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F1EB;
+    --bg-card: #FDFAF6;
+    --forest: #1C3A2A;
+    --sage: #4A7C5E;
+    --sage-light: #C8DDD1;
+    --sage-pale: #EBF3EE;
+    --terracotta: #B85C38;
+    --terra-pale: #F5E8E2;
+    --text: #1C2E20;
+    --text-mid: #4A5E50;
+    --text-muted: #8A9E90;
+    --border: rgba(74,124,94,0.2);
+    --shadow: 0 2px 24px rgba(28,58,42,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .noise {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* HERO */
+  .hero { padding: 72px 0 56px; text-align: center; }
+
+  .hero-eyebrow {
+    display: inline-block; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--sage); background: var(--sage-pale); border: 1px solid var(--sage-light);
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 28px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 7vw, 56px);
+    font-weight: 500; line-height: 1.12; color: var(--forest);
+    margin-bottom: 20px; letter-spacing: -0.02em;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--sage); }
+
+  .hero-sub {
+    font-size: 15px; color: var(--text-mid); line-height: 1.7; max-width: 480px;
+    margin: 0 auto 36px; font-weight: 300;
+  }
+
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px;
+    color: var(--text-mid); border-left: 2px solid var(--sage-light); padding-left: 16px;
+    text-align: left; max-width: 440px; margin: 0 auto 40px; line-height: 1.6;
+  }
+
+  .hero-quote cite { display: block; font-size: 12px; font-style: normal; font-family: 'DM Sans', sans-serif; color: var(--text-muted); margin-top: 8px; }
+
+  .start-btn {
+    display: inline-block; padding: 14px 36px; background: var(--forest);
+    color: #F5F1EB; border-radius: 40px; font-size: 15px; font-weight: 500;
+    cursor: pointer; border: none; transition: all 0.25s; letter-spacing: 0.01em;
+  }
+  .start-btn:hover { background: var(--sage); transform: translateY(-1px); }
+
+  /* PROGRESS */
+  .progress-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; }
+  .progress-bar { flex: 1; height: 3px; background: var(--sage-light); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--sage); border-radius: 2px; transition: width 0.5s ease; }
+  .progress-label { font-size: 12px; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px; box-shadow: var(--shadow); display: none; animation: slideIn 0.4s ease;
+  }
+  .card.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px;
+  }
+  .tag-1 { background: var(--sage-pale); color: var(--sage); border: 1px solid var(--sage-light); }
+  .tag-2 { background: #EEF2F9; color: #3A5A9A; border: 1px solid #C8D5ED; }
+  .tag-3 { background: var(--terra-pale); color: var(--terracotta); border: 1px solid #E8C4B4; }
+  .tag-done { background: #FFF8EC; color: #A07020; border: 1px solid #F0DCA0; }
+
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500;
+    line-height: 1.2; margin-bottom: 10px; color: var(--forest);
+  }
+
+  .card p { font-size: 14px; color: var(--text-mid); line-height: 1.75; margin-bottom: 20px; font-weight: 300; }
+
+  .infobox {
+    background: var(--sage-pale); border-left: 3px solid var(--sage-light);
+    border-radius: 0 10px 10px 0; padding: 14px 18px; margin-bottom: 24px;
+    font-size: 13px; color: var(--text-mid); line-height: 1.7;
+  }
+  .infobox strong { color: var(--forest); font-weight: 500; }
+
+  /* STREAM */
+  .stream-box {
+    position: relative; height: 140px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, #D4EEE4 0%, #B8DFD0 100%);
+    margin-bottom: 16px; border: 1px solid var(--sage-light);
+  }
+  .stream-waves { position: absolute; bottom: 0; width: 100%; }
+  .stream-hint {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 13px; color: #4A7C5E; opacity: 0.5; pointer-events: none; white-space: nowrap;
+    font-style: italic;
+  }
+
+  .leaf-node {
+    position: absolute; background: white; border-radius: 50% 0 50% 0;
+    padding: 7px 12px; font-size: 12px; color: var(--forest); border: 1px solid #9FD4BC;
+    animation: drift linear forwards; pointer-events: none; max-width: 150px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px;
+  }
+  @keyframes drift {
+    0% { left: -170px; opacity: 0; }
+    6% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { left: calc(100% + 20px); opacity: 0; }
+  }
+
+  .input-row { display: flex; gap: 10px; }
+  .input-row input, .single-input {
+    flex: 1; padding: 12px 16px; border-radius: 40px; border: 1px solid var(--border);
+    background: white; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .input-row input:focus, .single-input:focus { border-color: var(--sage); }
+
+  .btn-add {
+    padding: 12px 20px; border-radius: 40px; border: none; background: var(--forest);
+    color: white; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-add:hover { background: var(--sage); }
+
+  /* VALUES */
+  .val-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .val-chip {
+    padding: 8px 16px; border-radius: 40px; border: 1px solid var(--border);
+    font-size: 13px; cursor: pointer; background: white; color: var(--text-mid);
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .val-chip:hover { border-color: var(--sage); color: var(--sage); }
+  .val-chip.on { background: var(--forest); color: white; border-color: var(--forest); }
+
+  .val-reflect {
+    padding: 14px 18px; background: #EEF2F9; border-radius: 12px;
+    font-size: 13px; color: #3A5A9A; line-height: 1.7; display: none; margin-bottom: 16px;
+  }
+  .val-reflect .chosen { font-weight: 500; color: var(--forest); }
+
+  /* ACTIONS */
+  .action-item { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .action-num {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--terra-pale);
+    color: var(--terracotta); font-size: 13px; font-weight: 500; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid #E8C4B4;
+  }
+  .action-item input {
+    flex: 1; padding: 11px 16px; border-radius: 40px; border: 1px solid var(--border);
+    background: white; font-size: 13px; color: var(--text); font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .action-item input:focus { border-color: var(--terracotta); }
+
+  /* NAV BUTTONS */
+  .btn-next {
+    margin-top: 24px; padding: 13px 28px; border-radius: 40px;
+    border: 1px solid var(--border); background: transparent; font-size: 14px;
+    color: var(--text-mid); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; font-weight: 400;
+  }
+  .btn-next:hover { background: var(--sage-pale); color: var(--forest); border-color: var(--sage-light); }
+
+  /* COMPLETION */
+  .completion { text-align: center; padding: 16px 0; }
+  .completion-icon {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--sage-pale);
+    border: 2px solid var(--sage-light); display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 26px;
+  }
+  .completion h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 500;
+    color: var(--forest); margin-bottom: 14px;
+  }
+  .completion p { max-width: 440px; margin: 0 auto 28px; }
+
+  .share-quote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px;
+    color: var(--text-mid); border: 1px solid var(--sage-light); border-radius: 14px;
+    padding: 20px 24px; margin: 0 auto 28px; max-width: 440px; line-height: 1.65;
+  }
+
+  .cta-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .cta-btn {
+    padding: 12px 24px; border-radius: 40px; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; border: 1px solid;
+  }
+  .cta-primary { background: var(--forest); color: white; border-color: var(--forest); }
+  .cta-primary:hover { background: var(--sage); border-color: var(--sage); }
+  .cta-outline { background: transparent; color: var(--text-mid); border-color: var(--border); }
+  .cta-outline:hover { background: var(--sage-pale); color: var(--forest); border-color: var(--sage-light); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border);
+    text-align: center; font-size: 12px; color: var(--text-muted); line-height: 1.8;
+  }
+  footer a { color: var(--sage); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 48px 0 40px; }
+    .card { padding: 24px 20px; }
+    .hero h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="page">
+
+  <section class="hero" id="heroSection">
+    <div class="hero-eyebrow">Acceptance & Commitment Therapy</div>
+    <h1>Break <em>the loop.</em><br>3 guided exercises.</h1>
+    <p class="hero-sub">When sadness leads to self-destruction leads to more sadness — ACT gives you a way out that doesn't require feeling better first.</p>
+    <blockquote class="hero-quote">
+      "You don't need to feel motivated. You just need to be willing. The action comes first. The feeling follows."
+      <cite>— Russ Harris, The Happiness Trap</cite>
+    </blockquote>
+    <button class="start-btn" onclick="startExercises()">begin the exercises →</button>
+  </section>
+
+  <section id="exerciseSection" style="display:none;">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:33%"></div></div>
+      <span class="progress-label" id="progressLabel">Exercise 1 of 3</span>
+    </div>
+
+    <!-- EXERCISE 1 -->
+    <div class="card active" id="ex1">
+      <span class="card-tag tag-1">Defusion — leaves on a stream</span>
+      <h2>Watch your thoughts float by</h2>
+      <p>When you're fused with a thought, it controls you. Defusion means becoming the observer — the one watching thoughts pass, not the one being dragged by them.</p>
+      <div class="infobox">
+        <strong>The exercise:</strong> Type a thought or feeling that's been pulling you into the loop. Place it on a leaf and watch it drift downstream. You're not fixing it or removing it — just letting it exist without obeying it.
+      </div>
+      <div class="stream-box" id="streamBox">
+        <svg class="stream-waves" viewBox="0 0 680 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,25 Q170,8 340,25 Q510,42 680,25 L680,50 L0,50 Z" fill="#9FD4BC" opacity="0.45"/>
+          <path d="M0,35 Q170,20 340,35 Q510,48 680,35 L680,50 L0,50 Z" fill="#6DBFA8" opacity="0.3"/>
+        </svg>
+        <div id="leafArea" style="position:absolute;inset:0;"></div>
+        <div class="stream-hint" id="streamHint">your thoughts will float here…</div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="thoughtIn" placeholder="I'm thinking… / I feel…" maxlength="55"/>
+        <button class="btn-add" onclick="addLeaf()">place on leaf</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:10px;margin-bottom:0;">Try adding 3–4 thoughts. Then notice: you're still here. The thoughts came and went.</p>
+      <button class="btn-next" onclick="goTo(2)">I've watched a few pass — next exercise →</button>
+    </div>
+
+    <!-- EXERCISE 2 -->
+    <div class="card" id="ex2">
+      <span class="card-tag tag-2">Values — your compass</span>
+      <h2>What actually matters to you?</h2>
+      <p>Not what you think you should care about. Not what others expect. What matters to <em>you</em> — even if life hasn't looked like it lately.</p>
+      <div class="infobox">
+        <strong>The exercise:</strong> Choose 3–5 values that feel most true to who you want to be. Then notice: does the thing pulling you into the loop move you <em>toward</em> these, or away?
+      </div>
+      <div class="val-grid" id="valGrid"></div>
+      <div class="val-reflect" id="valReflect">
+        <span>You chose: </span><span class="chosen" id="chosenList"></span><br/>
+        <span style="color:var(--text-mid);">Does what you've been doing move you toward these — or away? There's no right answer. Just notice.</span>
+      </div>
+      <button class="btn-next" id="val-next" style="display:none;" onclick="goTo(3)">I've chosen my values — next exercise →</button>
+    </div>
+
+    <!-- EXERCISE 3 -->
+    <div class="card" id="ex3">
+      <span class="card-tag tag-3">Committed action — one small step</span>
+      <h2>One tiny move toward your values</h2>
+      <p>ACT doesn't ask for a breakthrough. It asks for one action — any action — that points in the direction of what matters to you. Even while you still feel bad.</p>
+      <div class="infobox">
+        <strong>Steven Hayes writes:</strong> "Psychological flexibility is the ability to take effective action guided by your values, even in the presence of pain."
+      </div>
+      <p>Write 1–3 small, concrete things you could do <em>today</em>:</p>
+      <div class="action-item"><div class="action-num">1</div><input id="ac1" placeholder="e.g. text someone I care about" /></div>
+      <div class="action-item"><div class="action-num">2</div><input id="ac2" placeholder="e.g. go outside for 10 minutes" /></div>
+      <div class="action-item"><div class="action-num">3</div><input id="ac3" placeholder="e.g. write one thing I'm grateful for" /></div>
+      <button class="btn-next" onclick="goTo(4)">I've written my steps — finish →</button>
+    </div>
+
+    <!-- COMPLETION -->
+    <div class="card" id="ex4">
+      <div class="completion">
+        <div class="completion-icon">✦</div>
+        <h2>You just did it.</h2>
+        <p>You noticed your thoughts without obeying them. You named what matters to you. You found one step forward — while still in the pain. That is the whole practice.</p>
+        <blockquote class="share-quote">
+          "Pain is not the problem. The attempt to avoid pain is the problem. What you run from, you run into."
+          <span style="display:block;font-size:12px;font-style:normal;font-family:'DM Sans',sans-serif;color:var(--text-muted);margin-top:10px;">— Steven Hayes, ACT founder</span>
+        </blockquote>
+        <div class="cta-grid">
+          <button class="cta-btn cta-primary" onclick="document.getElementById('ex4').style.display='none';document.getElementById('ex1').style.display='block';document.getElementById('ex1').className='card active';goTo(1);">do it again</button>
+          <button class="cta-btn cta-outline" onclick="shareIt()">share this tool</button>
+          <button class="cta-btn cta-outline" onclick="learnMore()">learn more about ACT</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    Based on Acceptance & Commitment Therapy by Steven Hayes, Russ Harris, and Kelly Wilson.<br/>
+    <em>The Happiness Trap</em> · <em>Get Out of Your Mind and Into Your Life</em> · <em>ACT Made Simple</em><br/><br/>
+    This is a self-help tool, not a substitute for professional mental health support.<br/>
+    If you're struggling, please reach out to a therapist or crisis line in your country.
+  </footer>
+
+</div>
+
+<script>
+const values = ["connection","honesty","creativity","courage","kindness","freedom","growth","family","love","health","humor","presence","peace","adventure","loyalty","learning","purpose","independence","justice","compassion"];
+let selected = [];
+let leafCount = 0;
+
+function startExercises() {
+  document.getElementById('heroSection').style.display = 'none';
+  document.getElementById('exerciseSection').style.display = 'block';
+  buildValues();
+}
+
+function goTo(n) {
+  ['ex1','ex2','ex3','ex4'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active');
+    el.style.display = 'none';
+  });
+  const targets = {1:'ex1',2:'ex2',3:'ex3',4:'ex4'};
+  const el = document.getElementById(targets[n]);
+  el.style.display = 'block';
+  el.classList.add('active');
+  const pcts = {1:33,2:66,3:100,4:100};
+  const labels = {1:'Exercise 1 of 3',2:'Exercise 2 of 3',3:'Exercise 3 of 3',4:'Complete!'};
+  document.getElementById('progressFill').style.width = pcts[n] + '%';
+  document.getElementById('progressLabel').textContent = labels[n];
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function addLeaf() {
+  const inp = document.getElementById('thoughtIn');
+  const text = inp.value.trim();
+  if (!text) return;
+  document.getElementById('streamHint').style.display = 'none';
+  const area = document.getElementById('leafArea');
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf-node';
+  leaf.textContent = text;
+  const top = 8 + Math.random() * 52;
+  leaf.style.top = top + '%';
+  const dur = 5500 + Math.random() * 3500;
+  leaf.style.animation = `drift ${dur}ms linear forwards`;
+  area.appendChild(leaf);
+  inp.value = '';
+  inp.focus();
+  leafCount++;
+  setTimeout(() => leaf.remove(), dur + 200);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.activeElement.id === 'thoughtIn') addLeaf();
+});
+
+function buildValues() {
+  const grid = document.getElementById('valGrid');
+  if (grid.children.length) return;
+  values.forEach(v => {
+    const chip = document.createElement('button');
+    chip.className = 'val-chip';
+    chip.textContent = v;
+    chip.onclick = () => toggleVal(v, chip);
+    grid.appendChild(chip);
+  });
+}
+
+function toggleVal(v, el) {
+  const idx = selected.indexOf(v);
+  if (idx > -1) { selected.splice(idx,1); el.classList.remove('on'); }
+  else { selected.push(v); el.classList.add('on'); }
+  const reflect = document.getElementById('valReflect');
+  const nxt = document.getElementById('val-next');
+  if (selected.length >= 2) {
+    reflect.style.display = 'block';
+    nxt.style.display = 'inline-block';
+    document.getElementById('chosenList').textContent = selected.join(', ');
+  } else {
+    reflect.style.display = 'none';
+    nxt.style.display = 'none';
+  }
+}
+
+function shareIt() {
+  const url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'Break the Loop — 3 ACT Exercises', url });
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => alert('Link copied to clipboard!'));
+  } else {
+    prompt('Copy this link:', url);
+  }
+}
+
+function learnMore() {
+  window.open('https://www.google.com/search?q=The+Happiness+Trap+Russ+Harris+book', '_blank');
+}
+</script>
+</body>
+</html>
