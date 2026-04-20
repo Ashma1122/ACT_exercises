@@ -53,7 +53,7 @@
   }
 
   .hero h1 {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 7vw, 56px);
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 7vw, 56px);
     font-weight: 500; line-height: 1.12; color: var(--forest);
     margin-bottom: 20px; letter-spacing: -0.02em;
   }
@@ -130,7 +130,8 @@
   .stream-waves { position: absolute; bottom: 0; width: 100%; }
   .stream-hint {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-    font-size: 13px; color: #4A7C5E; opacity: 0.5; pointer-events: none; white-space: nowrap;
+    font-size: 13px; color: #4A7C5E; opacity: 0.5; pointer-events: none;
+    white-space: normal; text-align: center; padding: 0 16px; width: 100%;
     font-style: italic;
   }
 
@@ -187,7 +188,7 @@
     align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid #E8C4B4;
   }
   .action-item input {
-    flex: 1; padding: 11px 16px; border-radius: 40px; border: 1px solid var(--border);
+    flex: 1; min-width: 0; padding: 11px 16px; border-radius: 40px; border: 1px solid var(--border);
     background: white; font-size: 13px; color: var(--text); font-family: 'DM Sans', sans-serif;
     outline: none; transition: border-color 0.2s;
   }
@@ -239,10 +240,47 @@
   footer a { color: var(--sage); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
+  /* MOBILE */
   @media (max-width: 480px) {
-    .hero { padding: 48px 0 40px; }
-    .card { padding: 24px 20px; }
-    .hero h1 { font-size: 36px; }
+    .page { padding: 0 16px 60px; }
+
+    .hero { padding: 40px 0 32px; }
+    .hero h1 { font-size: 30px; }
+    .hero-sub { font-size: 14px; }
+    .hero-quote { font-size: 16px; }
+    .start-btn { width: 100%; text-align: center; }
+
+    .card { padding: 20px 16px; border-radius: 16px; }
+    .card h2 { font-size: 24px; }
+    .card p { font-size: 13px; }
+    .infobox { font-size: 12px; padding: 12px 14px; }
+
+    .input-row { flex-direction: column; }
+    .input-row input { width: 100%; }
+    .btn-add { width: 100%; text-align: center; padding: 13px; }
+
+    .btn-next {
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      padding: 13px 16px;
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    .action-item { gap: 8px; }
+    .action-item input { font-size: 13px; padding: 10px 14px; }
+    .action-num { width: 26px; height: 26px; font-size: 12px; }
+
+    .val-chip { font-size: 12px; padding: 6px 12px; }
+
+    .cta-grid { flex-direction: column; align-items: stretch; }
+    .cta-btn { text-align: center; }
+
+    .completion h2 { font-size: 28px; }
+    .share-quote { font-size: 15px; padding: 16px; }
+
+    footer { font-size: 11px; }
   }
 </style>
 </head>
@@ -288,7 +326,7 @@
         <button class="btn-add" onclick="addLeaf()">place on leaf</button>
       </div>
       <p style="font-size:12px;color:var(--text-muted);margin-top:10px;margin-bottom:0;">Try adding 3–4 thoughts. Then notice: you're still here. The thoughts came and went.</p>
-      <button class="btn-next" onclick="goTo(2)">I've watched a few pass — next exercise →</button>
+      <button class="btn-next" onclick="goTo(2)">I've watched a few pass — next →</button>
     </div>
 
     <!-- EXERCISE 2 -->
@@ -304,7 +342,7 @@
         <span>You chose: </span><span class="chosen" id="chosenList"></span><br/>
         <span style="color:var(--text-mid);">Does what you've been doing move you toward these — or away? There's no right answer. Just notice.</span>
       </div>
-      <button class="btn-next" id="val-next" style="display:none;" onclick="goTo(3)">I've chosen my values — next exercise →</button>
+      <button class="btn-next" id="val-next" style="display:none;" onclick="goTo(3)">I've chosen my values — next →</button>
     </div>
 
     <!-- EXERCISE 3 -->
